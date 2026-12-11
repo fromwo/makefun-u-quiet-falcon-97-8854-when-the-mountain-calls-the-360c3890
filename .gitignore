@@ -1,2 +1,7 @@
-u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890-kit/
+# Build output: main.ts writes the assembled bundle here, so it never
+# belongs in the repo.
 out/
+
+# Per-competition kit: generated helper files for this entry, rebuilt from
+# the kit tooling when needed, not source to track.
+u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890-kit/
