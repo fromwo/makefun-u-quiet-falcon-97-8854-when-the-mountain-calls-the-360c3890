@@ -10,9 +10,16 @@
 // somewhere else (handy for a local dry run).
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError } from './vendor/makefun-game.ts';
 import type { DossierCaps } from './vendor/makefun-game.ts';
+
+// The entrypoint's own directory: the grader runs `node /bot/main.ts` from
+// the top-level folder /, never from the repository, so the game/ and
+// screenshots/ trees must be found beside this file, not beside the
+// working directory.
+const here = dirname(fileURLToPath(import.meta.url));
 
 // Where the finished bundle goes.
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
@@ -37,12 +44,12 @@ function main(): void {
   mkdirSync(outputDir, { recursive: true });
 
   // The game itself, as-is, under output/game/.
-  mirror('game', join(outputDir, 'game'));
+  mirror(join(here, 'game'), join(outputDir, 'game'));
 
   // Screenshots are optional on disk but present for this entry; only copy
   // them when the folder actually exists so a bare checkout still works.
-  if (existsSync('screenshots')) {
-    mirror('screenshots', join(outputDir, 'screenshots'));
+  if (existsSync(join(here, 'screenshots'))) {
+    mirror(join(here, 'screenshots'), join(outputDir, 'screenshots'));
   }
 
   // The dossier is derived from the copied tree, so it describes exactly
